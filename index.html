@@ -1,0 +1,168 @@
+<style>
+body {
+    background:#0a0a0d;
+    font-family:"Playfair Display", serif;
+    color:#fff;
+    margin:0;
+    overflow-x:hidden;
+}
+
+/* Glow accent */
+:root {
+    --accent:#ff4f9a;
+    --accent-grad:linear-gradient(135deg,#ff4f9a,#ffafcc,#ff4f9a);
+}
+
+/* Fade-in animation */
+.fade-in {
+    opacity:0;
+    transform:translateY(20px);
+    transition:1s ease;
+}
+.fade-in.visible {
+    opacity:1;
+    transform:translateY(0);
+}
+
+/* HERO */
+.hero {
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:40px 20px;
+    text-align:center;
+    position:relative;
+}
+
+.hero::before {
+    content:"";
+    position:absolute;
+    inset:0;
+    background:url("https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1600&q=80") center/cover;
+    opacity:0.3;
+    filter:blur(6px) brightness(0.5);
+}
+
+.hero h1 {
+    font-size:2.8rem;
+    z-index:2;
+    color:#fff;
+    text-shadow:0 0 25px var(--accent);
+}
+
+/* Floating glow orb */
+.light-orb {
+    position:absolute;
+    width:300px;
+    height:300px;
+    background:radial-gradient(circle,rgba(255,100,150,0.6),rgba(0,0,0,0) 70%);
+    filter:blur(50px);
+    animation:float 6s ease-in-out infinite alternate;
+}
+@keyframes float {
+    0% { transform:translate(-50px,-50px);}
+    100%{ transform:translate(50px,50px);}
+}
+
+/* Sections */
+.section {
+    max-width:700px;
+    padding:60px 30px;
+    margin:auto;
+}
+.section h2 {
+    background:var(--accent-grad);
+    -webkit-background-clip:text;
+    color:transparent;
+    font-size:2rem;
+    margin-bottom:20px;
+}
+.section p {
+    font-size:1.25rem;
+    line-height:1.8;
+    color:#e7e7e7;
+}
+
+/* Touch glow */
+#touchGlow {
+    position:fixed;
+    width:120px;
+    height:120px;
+    background:radial-gradient(circle,rgba(255,100,180,0.6),rgba(0,0,0,0) 70%);
+    border-radius:50%;
+    pointer-events:none;
+    transform:translate(-50%,-50%);
+    z-index:9999;
+    opacity:0;
+    transition:opacity .2s ease;
+}
+
+/* Mobile */
+@media (max-width:600px) {
+    .hero h1 { font-size:2rem; }
+    .section p { font-size:1.1rem; }
+}
+</style>
+
+<div id="touchGlow"></div>
+
+<section class="hero fade-in">
+    <div class="light-orb"></div>
+    <h1>My Love, This Is My Confession To You</h1>
+</section>
+
+<section class="section fade-in">
+    <h2>To My Beautiful Wife,</h2>
+    <p>
+        From the moment our paths crossed, something in my world changed—
+        the colors softened, the moments deepened, and life itself began
+        to feel beautifully, impossibly meaningful.
+    </p>
+    <p>
+        This page is my quiet confession.  
+        A place where I can finally say the words that my heart has been 
+        carrying every second:
+        <br><br>
+        <strong>You are the love of my life.</strong>
+    </p>
+</section>
+
+<section class="section fade-in">
+    <h2>Every Day, I Choose You</h2>
+    <p>
+        I choose you in the calm mornings,  
+        in the noise of long days,  
+        in the peace of our nights.  
+        Again and again—  
+        in every version of us.
+    </p>
+</section>
+
+<section class="section fade-in">
+    <h2>Forever Yours</h2>
+    <p>
+        This page is my vow captured in light—  
+        that I love you endlessly,  
+        fiercely,  
+        and completely.
+    </p>
+</section>
+
+<script>
+// Fade-in Observer
+const obs=new IntersectionObserver(e=>{
+  e.forEach(x=>{if(x.isIntersecting)x.target.classList.add("visible");});
+});
+document.querySelectorAll(".fade-in").forEach(el=>obs.observe(el));
+
+// Touch Glow
+const glow=document.getElementById("touchGlow");
+document.addEventListener("touchmove",e=>{
+  let t=e.touches[0];
+  glow.style.left=t.clientX+"px";
+  glow.style.top=t.clientY+"px";
+  glow.style.opacity=1;
+});
+document.addEventListener("touchend",()=>glow.style.opacity=0);
+</script>
